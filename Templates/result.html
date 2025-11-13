@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water Quality Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <style>
+        .result-box {
+            background-color: {{ color }};
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            color: white;
+        }
+        .result-box h2 {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+        .confidence {
+            font-size: 18px;
+            margin: 15px 0;
+        }
+        .details {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .details h3 {
+            margin-top: 0;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        .detail-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 5px;
+            border-left: 4px solid #4CAF50;
+        }
+        .btn-back {
+            background-color: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        .btn-back:hover {
+            background-color: #0b7dda;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💧 Water Quality Prediction Result</h1>
+
+        <div class="result-box" style="background-color: {% if color == 'green' %}#4CAF50{% else %}#f44336{% endif %};">
+            <h2>{{ prediction }}</h2>
+            <p style="font-size: 16px;">Status: <strong>{{ status }}</strong></p>
+            <div class="confidence">Confidence: <strong>{{ confidence }}%</strong></div>
+            {% if graph_url %}
+            <h3>Water Parameter Comparison</h3>
+            <img src="data:image/png;base64,{{ graph_url }}" alt="Parameter Comparison Graph">
+            {% endif %}
+        </div>
+
+        <div class="details">
+            <h3>📊 Input Parameters:</h3>
+            <div class="details-grid">
+                <div class="detail-item"><strong>pH:</strong> {{ ph }}</div>
+                <div class="detail-item"><strong>Hardness:</strong> {{ hardness }} mg/L</div>
+                <div class="detail-item"><strong>Solids:</strong> {{ solids }} mg/L</div>
+                <div class="detail-item"><strong>Chloramines:</strong> {{ chloramines }} mg/L</div>
+                <div class="detail-item"><strong>Sulfate:</strong> {{ sulfate }} mg/L</div>
+                <div class="detail-item"><strong>Conductivity:</strong> {{ conductivity }} μS/cm</div>
+                <div class="detail-item"><strong>Organic Carbon:</strong> {{ organic_carbon }} mg/L</div>
+                <div class="detail-item"><strong>Trihalomethanes:</strong> {{ trihalomethanes }} μg/L</div>
+                <div class="detail-item"><strong>Turbidity:</strong> {{ turbidity }} NTU</div>
+            </div>
+        </div>
+    
+
+
+        <center>
+            <a href="/" class="btn-back">🔄 Back to Form</a>
+        </center>
+    </div>
+</body>
+</html>
